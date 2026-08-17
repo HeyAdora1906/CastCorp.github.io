@@ -1,0 +1,24 @@
+.line-waves-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* CSS gradient fallback for GPUs where WebGL canvas renders black */
+  background: linear-gradient(
+    135deg,
+    rgba(13, 148, 136, 0.08) 0%,
+    rgba(20, 184, 166, 0.05) 40%,
+    rgba(245, 158, 11, 0.03) 100%
+  );
+}
+
+.line-waves-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  /* Force GPU compositing on problematic drivers */
+  will-change: transform;
+  transform: translateZ(0);
+}
